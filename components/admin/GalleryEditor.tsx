@@ -6,7 +6,8 @@ import { gallerySpans, type GalleryItem, type GallerySpan } from "@/lib/content/
 import { errorText, inputClass, type TrackUpload } from "./FieldEditors";
 import { uploadImage } from "./upload-image";
 
-const iconButton = "rounded-lg border border-border p-2 hover:bg-secondary disabled:opacity-30";
+const iconButton =
+  "inline-flex shrink-0 items-center justify-center rounded-lg border border-border p-2 hover:bg-secondary disabled:opacity-30 pointer-coarse:min-h-11 pointer-coarse:min-w-11";
 
 export function GalleryEditor({
   items,
@@ -48,13 +49,13 @@ export function GalleryEditor({
     });
 
   return (
-    <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+    <section className="rounded-2xl border border-border bg-card p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="font-semibold">Gallery photos ({items.length})</h3>
           <p className="mt-1 text-sm text-muted-foreground">New photos are added at the start.</p>
         </div>
-        <label className="cursor-pointer rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground focus-within:ring-2 focus-within:ring-primary/30 hover:bg-primary/90">
+        <label className="inline-flex cursor-pointer items-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground focus-within:ring-2 focus-within:ring-primary/30 hover:bg-primary/90 pointer-coarse:min-h-11">
           {busy ? "Uploading…" : "Add photos"}
           <input
             type="file"
@@ -78,22 +79,31 @@ export function GalleryEditor({
         </p>
       )}
 
-      <fieldset disabled={busy} className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <fieldset disabled={busy} className="mt-5 grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
         <legend className="sr-only">Gallery photos</legend>
         {items.map((item, i) => (
-          <div key={i} className="rounded-xl border border-border p-3">
+          // On phones the photo sits beside its caption, so the list stays short.
+          <div
+            key={i}
+            className="grid min-w-0 grid-cols-[6rem_minmax(0,1fr)] gap-2 rounded-xl border border-border p-3 sm:grid-cols-1"
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={item.src} alt="" loading="lazy" className="h-40 w-full rounded-lg bg-secondary object-cover" />
-            <input
-              type="text"
-              value={item.alt}
-              maxLength={5000}
-              placeholder="Caption"
-              aria-label={`Caption for photo ${i + 1}`}
-              onChange={(e) => edit(i, { alt: e.target.value })}
-              className={`mt-3 ${inputClass}`}
+            <img
+              src={item.src}
+              alt=""
+              loading="lazy"
+              className="h-24 w-full rounded-lg bg-secondary object-cover sm:h-40"
             />
-            <div className="mt-2 flex items-center gap-2">
+            <div className="flex min-w-0 flex-col gap-2">
+              <input
+                type="text"
+                value={item.alt}
+                maxLength={5000}
+                placeholder="Caption"
+                aria-label={`Caption for photo ${i + 1}`}
+                onChange={(e) => edit(i, { alt: e.target.value })}
+                className={inputClass}
+              />
               <select
                 value={item.span}
                 aria-label={`Size of photo ${i + 1}`}
@@ -106,16 +116,10 @@ export function GalleryEditor({
                   </option>
                 ))}
               </select>
-              <button type="button" disabled={i === 0} onClick={() => swap(i, i - 1)} aria-label={`Move photo ${i + 1} earlier`} className={iconButton}>
-                <ArrowLeft className="h-4 w-4" />
-              </button>
-              <button type="button" disabled={i === items.length - 1} onClick={() => swap(i, i + 1)} aria-label={`Move photo ${i + 1} later`} className={iconButton}>
-                <ArrowRight className="h-4 w-4" />
-              </button>
             </div>
-            <div className="mt-2 flex items-center justify-between text-xs">
-              <label className="cursor-pointer rounded underline underline-offset-2 focus-within:ring-2 focus-within:ring-primary/30">
-                Change photo
+            <div className="col-span-full flex items-center gap-1.5 sm:gap-2">
+              <label className="mr-auto inline-flex cursor-pointer items-center rounded-lg border border-border px-3 py-1.5 text-sm font-medium focus-within:ring-2 focus-within:ring-primary/30 hover:bg-secondary pointer-coarse:min-h-11">
+                Change
                 <input
                   type="file"
                   accept="image/*"
@@ -132,10 +136,29 @@ export function GalleryEditor({
               </label>
               <button
                 type="button"
-                onClick={() => onChange((list) => list.filter((_, n) => n !== i))}
-                className="inline-flex items-center gap-1 text-destructive hover:underline"
+                disabled={i === 0}
+                onClick={() => swap(i, i - 1)}
+                aria-label={`Move photo ${i + 1} earlier`}
+                className={iconButton}
               >
-                <Trash2 className="h-3.5 w-3.5" /> Remove
+                <ArrowLeft className="h-4 w-4 max-sm:rotate-90" />
+              </button>
+              <button
+                type="button"
+                disabled={i === items.length - 1}
+                onClick={() => swap(i, i + 1)}
+                aria-label={`Move photo ${i + 1} later`}
+                className={iconButton}
+              >
+                <ArrowRight className="h-4 w-4 max-sm:rotate-90" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onChange((list) => list.filter((_, n) => n !== i))}
+                aria-label={`Remove photo ${i + 1}`}
+                className={`${iconButton} text-destructive`}
+              >
+                <Trash2 className="h-4 w-4" />
               </button>
             </div>
           </div>

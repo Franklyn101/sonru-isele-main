@@ -6,7 +6,11 @@ import { logout, saveContent } from "@/app/admin/actions";
 import { altKey, defaultValues, type ContentPatch, type SiteContent } from "@/lib/content/content";
 import { defaultGallery, sections, type GalleryItem } from "@/lib/content/fields";
 import { GalleryEditor } from "./GalleryEditor";
-import { ImageEditor, TextEditor } from "./FieldEditors";
+import { ImageEditor, inputClass, TextEditor } from "./FieldEditors";
+
+// Touch screens get finger-sized buttons throughout the dashboard.
+const headerButton =
+  "inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 hover:bg-secondary pointer-coarse:min-h-11 pointer-coarse:min-w-11";
 
 const sameGallery = (a: GalleryItem[], b: GalleryItem[]) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -66,43 +70,59 @@ export function Dashboard({ saved: initial }: { saved: SiteContent }) {
       }
     });
 
+  const openSection = (id: string) => {
+    setSectionId(id);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
+
   const section = sections.find((s) => s.id === sectionId)!;
 
   return (
     <div className="min-h-svh bg-secondary pb-28">
-      <header className="border-b border-border bg-card">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-          <h1 className="font-semibold">Sonru Isele admin</h1>
-          <div className="flex items-center gap-1 text-sm">
+      <header className="sticky top-0 z-20 border-b border-border bg-card lg:static">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2 lg:py-3">
+          <h1 className="hidden font-semibold lg:block">Sonru Isele admin</h1>
+          <select
+            aria-label="Page to edit"
+            value={sectionId}
+            onChange={(e) => openSection(e.target.value)}
+            className={`${inputClass} min-w-0 max-w-xs font-semibold lg:hidden`}
+          >
+            {sections.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.title}
+              </option>
+            ))}
+          </select>
+          <div className="flex shrink-0 items-center gap-1 text-sm">
             <a
               href={section.path}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 hover:bg-secondary"
+              className={headerButton}
             >
-              <ExternalLink className="h-4 w-4" /> View page
+              <ExternalLink className="h-4 w-4" />
+              <span className="max-sm:sr-only">View page</span>
             </a>
             <form action={logout}>
-              <button className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 hover:bg-secondary">
-                <LogOut className="h-4 w-4" /> Sign out
+              <button className={headerButton}>
+                <LogOut className="h-4 w-4" />
+                <span className="max-sm:sr-only">Sign out</span>
               </button>
             </form>
           </div>
         </div>
       </header>
 
-      <div className="mx-auto max-w-6xl gap-8 px-4 py-6 md:grid md:grid-cols-[11rem_minmax(0,1fr)]">
-        <nav aria-label="Pages" className="-mx-4 mb-6 flex gap-1 overflow-x-auto px-4 md:sticky md:top-6 md:mx-0 md:mb-0 md:flex-col md:self-start md:px-0">
+      <div className="mx-auto max-w-6xl gap-8 px-4 py-5 lg:grid lg:grid-cols-[11rem_minmax(0,1fr)] lg:py-6">
+        <nav aria-label="Pages" className="sticky top-6 hidden flex-col gap-1 self-start lg:flex">
           {sections.map((s) => (
             <button
               key={s.id}
               type="button"
               aria-current={s.id === sectionId ? "page" : undefined}
-              onClick={() => {
-                setSectionId(s.id);
-                window.scrollTo({ top: 0 });
-              }}
-              className={`shrink-0 rounded-lg px-3 py-2 text-left text-sm font-medium ${
+              onClick={() => openSection(s.id)}
+              className={`rounded-lg px-3 py-2 text-left text-sm font-medium ${
                 s.id === sectionId ? "bg-primary text-primary-foreground" : "hover:bg-border/60"
               }`}
             >
@@ -111,13 +131,13 @@ export function Dashboard({ saved: initial }: { saved: SiteContent }) {
           ))}
         </nav>
 
-        <main key={sectionId} className="space-y-6">
-          <h2 className="text-2xl font-semibold">{section.title}</h2>
+        <main key={sectionId} className="space-y-4 sm:space-y-6">
+          <h2 className="hidden text-2xl font-semibold lg:block">{section.title}</h2>
           {section.id === "gallery" && (
             <GalleryEditor items={draft.gallery} onChange={setGallery} trackUpload={trackUpload} />
           )}
           {section.groups.map((group) => (
-            <section key={group.title} className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+            <section key={group.title} className="rounded-2xl border border-border bg-card p-4 sm:p-6">
               <h3 className="font-semibold">{group.title}</h3>
               <div className="mt-4 space-y-5">
                 {group.fields.map((field) =>
@@ -147,14 +167,14 @@ export function Dashboard({ saved: initial }: { saved: SiteContent }) {
       </div>
 
       <div className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-card">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <p role="status" className={`text-sm ${message?.error ? "text-destructive" : "text-muted-foreground"}`}>
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-end gap-x-3 gap-y-2 px-4 py-2 sm:flex-nowrap sm:py-3">
+          <p role="status" className={`min-w-0 text-sm sm:flex-1 ${message?.error ? "w-full text-destructive" : "flex-1 text-muted-foreground"}`}>
             {uploads > 0
               ? "Uploading photo…"
               : (message?.text ??
                 (changes === 0 ? "No unsaved changes" : `${changes} unsaved ${changes === 1 ? "change" : "changes"}`))}
           </p>
-          <div className="flex gap-2">
+          <div className="flex shrink-0 gap-2">
             <button
               type="button"
               disabled={changes === 0 || saving || uploads > 0}
@@ -163,7 +183,7 @@ export function Dashboard({ saved: initial }: { saved: SiteContent }) {
                 setDraft(saved);
                 setMessage(null);
               }}
-              className="rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-secondary disabled:opacity-40"
+              className="rounded-lg border border-border px-3 py-2 text-sm font-medium hover:bg-secondary disabled:opacity-40 sm:px-4 pointer-coarse:min-h-11"
             >
               Discard
             </button>
@@ -171,9 +191,15 @@ export function Dashboard({ saved: initial }: { saved: SiteContent }) {
               type="button"
               disabled={changes === 0 || saving || uploads > 0}
               onClick={save}
-              className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-40"
+              className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-40 pointer-coarse:min-h-11"
             >
-              {saving ? "Saving…" : "Save changes"}
+              {saving ? (
+                "Saving…"
+              ) : (
+                <>
+                  Save<span className="max-sm:sr-only"> changes</span>
+                </>
+              )}
             </button>
           </div>
         </div>
