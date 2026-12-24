@@ -7,9 +7,11 @@ import { uploadImage } from "./upload-image";
 
 export type TrackUpload = (upload: () => Promise<void>) => Promise<void>;
 
+// 16px text on touch screens stops iPhones zooming in when a field is tapped.
 export const inputClass =
-  "w-full rounded-lg border border-input bg-background px-3 py-2 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15";
-const linkClass = "text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground";
+  "w-full rounded-lg border border-input bg-background px-3 py-2 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 pointer-coarse:min-h-11 pointer-coarse:text-base";
+const linkClass =
+  "shrink-0 pointer-coarse:-my-3 pointer-coarse:min-h-11 pointer-coarse:px-1 pointer-coarse:text-sm text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground";
 
 export const errorText = (error: unknown) =>
   error instanceof Error ? error.message : "The photo could not be uploaded. Please try again.";
@@ -90,7 +92,7 @@ export function ImageEditor({
       <div className="min-w-0 flex-1">
         <div className="text-sm font-medium">{field.label}</div>
         <div className="mt-2 flex flex-wrap items-center gap-3">
-          <label className="cursor-pointer rounded-lg border border-border px-3 py-2 text-sm font-medium focus-within:ring-2 focus-within:ring-primary/30 hover:bg-secondary">
+          <label className="inline-flex cursor-pointer items-center rounded-lg border border-border px-3 py-2 text-sm font-medium focus-within:ring-2 focus-within:ring-primary/30 hover:bg-secondary pointer-coarse:min-h-11">
             {uploading ? "Uploading…" : "Change photo"}
             <input
               type="file"
