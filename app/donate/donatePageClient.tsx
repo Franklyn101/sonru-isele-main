@@ -11,9 +11,7 @@ import { PageHeader } from "../../components/site/pageHeader";
 import { Reveal, Stagger, itemVariants } from "@/components/site/Reveal";
 import { useEffect } from "react";
 
-
-// In Next.js, static files in /public are referenced by path (no import needed).
-const headerImg = "/assets/impact-infrastructure.jpg";
+import { useHeader } from "@/components/site/ContentProvider";
 
 const amounts = [25, 50, 100, 250, 500, 1000];
 type Frequency = "once" | "monthly";
@@ -134,12 +132,7 @@ const displayedCustomAmount =
     <>
       <PageHeader
         crumb="Donate"
-        eyebrow="Lend a Hand"
-        title="Light a life"
-        highlight="today."
-        description="Every gift large or small, one time or monthly translates directly into healthcare, education, enterprise and homes for Nigerian families."
-        image={headerImg}
-        imageAlt="A newly built community home funded by SONRU ISELE donors"
+        {...useHeader("donate")}
       />
 
       <section className="bg-background py-20 md:py-24">

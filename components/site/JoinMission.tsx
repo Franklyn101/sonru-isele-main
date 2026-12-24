@@ -5,8 +5,10 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, HandHeart, Handshake, Mail, Heart } from "lucide-react";
 import { Reveal } from "./Reveal";
+import { useContent } from "./ContentProvider";
 
 export function JoinMission() {
+  const { t } = useContent();
   const [submitted, setSubmitted] = useState(false);
   const [newsletter, setNewsletter] = useState(false);
  const [volunteerName, setVolunteerName] = useState("");
@@ -28,7 +30,7 @@ How I'd like to help:
 ${volunteerMessage}
 `.trim();
 
-  const mailto = `mailto:volunteer@sonruisele.org?subject=${encodeURIComponent(
+  const mailto = `mailto:${t("involved.volunteerEmail").trim()}?subject=${encodeURIComponent(
     subject
   )}&body=${encodeURIComponent(body)}`;
 
@@ -64,14 +66,13 @@ ${volunteerMessage}
             </Reveal>
             <Reveal delay={0.5}>
               <h2 className="mt-5 text-balance text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight text-foreground">
-                Lend a hand.{" "}
-                <span className="text-gradient-gold italic">Light a life.</span>
+                {t("involved.join.title")}{" "}
+                <span className="text-gradient-gold italic">{t("involved.join.highlight")}</span>
               </h2>
             </Reveal>
             <Reveal delay={1}>
               <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">
-                Whether you give your time, your skills, or your support — every contribution
-                writes a new chapter for a family in Nigeria.
+                {t("involved.join.body")}
               </p>
             </Reveal>
 

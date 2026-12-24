@@ -23,8 +23,7 @@ import {
   itemVariants,
 } from "../components/site/Reveal";
 
-import gallery1 from "@/public/assets/gallery-1.jpg";
-import gallery4 from "@/public/assets/gallery-4.jpg";
+import { useContent } from "@/components/site/ContentProvider";
 
 // export const metadata: Metadata = {
 //   title: "Sonru Isele Charity Foundation — Lend a Hand, Light a Life",
@@ -57,35 +56,17 @@ import gallery4 from "@/public/assets/gallery-4.jpg";
 //   },
 // };
 
-const pillars = [
-  {
-    icon: Stethoscope,
-    title: "Healthcare",
-    body: "improving access to quality healthcare through medical outreach, health education and emergency support for individuals and communities in need",
-    href: "/impact",
-  },
-   {
-    icon: Home,
-    title: "Infrastructure",
-    body: "Financial support  for Dignified accommodation and development and improvement of community facilities.",
-    href: "/impact",
-  },
-  {
-    icon: GraduationCap,
-    title: "Education",
-    body: "Scholarships, support for school clubs and digital skills training",
-    href: "/impact",
-  },
-  {
-    icon: Briefcase,
-    title: "Social Support",
-    body: "provision of financial and material assistance to widows and elderly persons, helping them meet essential needs and live with greater dignity.security and hope.",
-    href: "/impact",
-  },
- 
-];
+const pillarIcons = [Stethoscope, Home, GraduationCap, Briefcase];
 
 export default function HomePage() {
+  const { t, img } = useContent();
+  const aboutImage = img("home.about.image");
+  const pillars = ([1, 2, 3, 4] as const).map((n) => ({
+    icon: pillarIcons[n - 1],
+    title: t(`home.pillars.${n}.title`),
+    body: t(`home.pillars.${n}.body`),
+  }));
+
   return (
     <>
       <Hero />
@@ -101,8 +82,10 @@ export default function HomePage() {
               transition={{ duration: 1 }}
             >
               <Image
-                src={gallery1}
-                alt="Volunteers distributing food in a Nigerian village"
+                src={aboutImage.src}
+                alt={aboutImage.alt}
+                width={1200}
+                height={1500}
                 className="w-full aspect-[4/5] rounded-3xl object-cover shadow-elegant"
                 priority
                 sizes="(max-width:1024px) 100vw, 50vw"
@@ -110,9 +93,9 @@ export default function HomePage() {
             </motion.div>
 
             <div className="absolute -bottom-6 -right-6 hidden rounded-3xl bg-[var(--gradient-gold)] p-6 text-gold-foreground shadow-[var(--shadow-gold)] md:block">
-              <div className="font-display text-4xl font-semibold">12+</div>
+              <div className="font-display text-4xl font-semibold">{t("home.about.years")}</div>
               <div className="max-w-[8rem] text-xs font-medium opacity-85">
-                years of compassionate service
+                {t("home.about.yearsLabel")}
               </div>
             </div>
           </div>
@@ -127,19 +110,16 @@ export default function HomePage() {
 
             <Reveal delay={0.4}>
               <h2 className="mt-5 text-balance text-3xl font-semibold leading-tight text-foreground sm:text-4xl md:text-5xl">
-                A foundation built on{" "}
+                {t("home.about.title")}{" "}
                 <span className="text-gradient-gold italic">
-                  love and dignity.
+                  {t("home.about.highlight")}
                 </span>
               </h2>
             </Reveal>
 
             <Reveal delay={0.8}>
               <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                Sonru Isele Charity Foundation is a Nigerian humanitarian
-                organization advancing inclusive human development
-                bringing healthcare, education, enterprise support and
-                dignified accommodation to underserved communities.
+                {t("home.about.body")}
               </p>
             </Reveal>
 
@@ -168,7 +148,7 @@ export default function HomePage() {
 
           <Reveal delay={0.4}>
             <h2 className="mt-5 max-w-3xl text-balance text-3xl font-semibold text-foreground sm:text-4xl md:text-5xl">
-              Why we exist, and where we&apos;re going.
+              {t("home.purpose.title")}
             </h2>
           </Reveal>
 
@@ -177,12 +157,12 @@ export default function HomePage() {
               {
                 icon: Target,
                 title: "Mission",
-                body: "Accessible healthcare, quality education, enterprise support and dignified infrastructure for underserved Nigerian communities.",
+                body: t("home.mission.body"),
               },
               {
                 icon: Eye,
                 title: "Vision",
-                body: "A Nigeria where every individual is empowered to live with dignity, opportunity and the freedom to thrive.",
+                body: t("home.vision.body"),
               },
             ].map((item) => (
               <motion.article
@@ -231,10 +211,10 @@ export default function HomePage() {
 
               <Reveal delay={0.4}>
                 <h2 className="mt-5 text-balance text-3xl font-semibold text-foreground sm:text-4xl md:text-5xl">
-                  Four pillars.
+                  {t("home.pillars.title")}
                   <span className="text-gradient-gold italic">
                     {" "}
-                    One mission.
+                    {t("home.pillars.highlight")}
                   </span>
                 </h2>
               </Reveal>
@@ -243,9 +223,9 @@ export default function HomePage() {
           </div>
 
           <Stagger className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {pillars.map((pillar) => (
+            {pillars.map((pillar, i) => (
               <motion.div
-                key={pillar.title}
+                key={i}
                
                 className="group rounded-3xl border border-border bg-card p-6 hover-lift"
               >
@@ -271,7 +251,7 @@ export default function HomePage() {
       {/* CTA */}
       <section className="relative overflow-hidden bg-primary py-24 text-primary-foreground md:py-32">
         <Image
-          src={gallery4}
+          src={img("home.cta.image").src}
           alt=""
           fill
           priority={false}
@@ -288,15 +268,15 @@ export default function HomePage() {
           <Sparkles className="mx-auto h-8 w-8 text-gold" />
 
           <h2 className="mx-auto mt-6 max-w-3xl text-balance text-4xl font-semibold leading-tight sm:text-5xl md:text-6xl">
-            Lend a hand.
+            {t("home.cta.title")}
             <span className="text-gradient-gold italic">
               {" "}
-              Light a life.
+              {t("home.cta.highlight")}
             </span>
           </h2>
 
           <p className="mx-auto mt-6 max-w-xl text-lg text-primary-foreground/85">
-            Every gift writes a new chapter for a family in Nigeria.
+            {t("home.cta.body")}
           </p>
 
           <div className="mt-10 flex flex-wrap justify-center gap-3">

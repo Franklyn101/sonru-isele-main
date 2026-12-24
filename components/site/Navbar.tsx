@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, Heart } from "lucide-react";
 
-const logo = "/assets/logo.png";
+import { useContent } from "./ContentProvider";
 
 const links = [
   {to: "/", label: "Home"},
@@ -19,6 +19,7 @@ const links = [
 ] as const;
 
 export function Navbar() {
+  const logo = useContent().img("site.logo").src;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();

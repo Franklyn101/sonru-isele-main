@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import { Merriweather } from "next/font/google";
 import "./globals.css";
-import { Navbar } from "@/components/site/Navbar";
-import { Footer } from "@/components/site/Footer";
-import { FloatingDonate } from "@/components/site/FloatingDonate";
+import { ContentProvider } from "@/components/site/ContentProvider";
+import { SiteChrome } from "@/components/site/SiteChrome";
+import { getSiteContent } from "@/lib/content/store";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     "Sonru Isele Charity Foundation is a Nigerian nonprofit advancing inclusive human development through healthcare, education, enterprise support, infrastructure, accommodation and youth empowerment.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
@@ -33,10 +33,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geist.variable} ${merriweather.variable}`}>
       <body>
-        <Navbar />
-        {children}
-        <Footer />
-        {/* <FloatingDonate /> */}
+        <ContentProvider content={await getSiteContent()}>
+          <SiteChrome>{children}</SiteChrome>
+        </ContentProvider>
       </body>
     </html>
   );
