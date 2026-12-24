@@ -2,56 +2,18 @@
 
 import { motion } from "framer-motion";
 import { Stagger, Reveal, itemVariants } from "./Reveal";
-import { Counter } from "./counter";
-
-const healthcareImg = "/assets/impact-health.jpg";
-const educationImg = "/assets/impact-education.jpg";
-const enterpriseImg = "/assets/impact-enterprise.jpg";
-const infraImg = "/assets/impact-infrastructure.jpg";
-const infraimg2 = "/assets/infraimg2.jpg"
-
-const pillars = [
-  {
-    title: "Healthcare Support",
-    body: "Free medical outreach, healthcare support, and emergency assistance for communities in need.",
-    img: infraImg,
-
-    alt: "Nurse caring for an elderly patient during a community health outreach",
-    metric: 120,
-    metricLabel: "patients treated",
-    progress: 84,
-  },
-  {
-    title: "Education & Skills",
-    body: "School fees support, educational activities, scholarships, school clubs, and digital-skills training.",
-    img: educationImg,
-    alt: "African schoolchildren smiling at their desks in a bright classroom",
-    metric: 400,
-    metricLabel: "students supported",
-    progress: 72,
-  },
-  {
-    title: "Enterprise Support",
-    body: "Micro-grants, mentorship and equipment for women and youth entrepreneurs.",
-    img: enterpriseImg,
-    alt: "Young African entrepreneur smiling beside her sewing machine in a tailoring shop",
-    metric: 30,
-    metricLabel: "businesses funded",
-    progress: 65,
-  },
-  {
-    title: "Widows & Elderly ",
-    body: "Provision of financial and material assistance to widows and elderly persons, helping them meet essential needs and live with greater dignity, security, and hope.",
-     img: infraimg2,
-
-    alt: "Newly built community housing in a Nigerian village with residents outside",
-    metric: 21,
-    metricLabel: "homes & facilities built",
-    progress: 58,
-  },
-];
+import { StatValue, useContent } from "./ContentProvider";
 
 export function Impact() {
+  const { t, img } = useContent();
+  const pillars = ([1, 2, 3, 4] as const).map((n) => ({
+    title: t(`impact.pillars.${n}.title`),
+    body: t(`impact.pillars.${n}.body`),
+    metric: t(`impact.pillars.${n}.metric`),
+    metricLabel: t(`impact.pillars.${n}.metricLabel`),
+    img: img(`impact.pillars.${n}.image`),
+  }));
+
   return (
     <section id="impact" className="relative bg-background py-24 md:py-32">
       <div className="container-page">
@@ -64,30 +26,29 @@ export function Impact() {
             </Reveal>
             <Reveal delay={0.5}>
               <h2 className="mt-5 text-balance text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight text-foreground">
-                Four pillars. <span className="text-gradient-gold italic">One mission.</span>
+                {t("impact.pillars.title")}{" "}
+                <span className="text-gradient-gold italic">{t("impact.pillars.highlight")}</span>
               </h2>
             </Reveal>
           </div>
           <Reveal delay={1}>
             <p className="max-w-md text-muted-foreground">
-             Every programme is designed to create meaningful and lasting impact. Here’s how your support
-helps transform lives across Nigeria.
-
+              {t("impact.pillars.body")}
             </p>
           </Reveal>
         </div>
 
         <Stagger className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {pillars.map((p) => (
+          {pillars.map((p, i) => (
             <motion.article
-              key={p.title}
+              key={i}
               variants={itemVariants}
               className="group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-soft hover-lift"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
                 <img
-                  src={p.img}
-                  alt={p.alt}
+                  src={p.img.src}
+                  alt={p.img.alt}
                   width={1024}
                   height={1024}
                   loading="lazy"
@@ -101,28 +62,12 @@ helps transform lives across Nigeria.
 
                 <div className="mt-5">
                   <div className="font-display text-3xl font-semibold text-primary">
-                    <Counter value={p.metric} suffix="+" />
+                    <StatValue value={p.metric} />
                   </div>
                   <div className="text-xs uppercase tracking-[0.15em] text-muted-foreground">
                     {p.metricLabel}
                   </div>
                 </div>
-
-                {/* <div className="mt-4">
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-secondary">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${p.progress}%` }}
-                      viewport={{ once: true, margin: "-50px" }}
-                      transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
-                      className="h-full rounded-full bg-[var(--gradient-gold)]"
-                    />
-                  </div>
-                  <div className="mt-1.5 flex justify-between text-[11px] text-muted-foreground">
-                    <span>2025 progress</span>
-                    <span>{p.progress}%</span>
-                  </div>
-                </div> */}
               </div>
             </motion.article>
           ))}

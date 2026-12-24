@@ -3,23 +3,21 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, Heart, Users } from "lucide-react";
-import { Counter } from "./counter";
-
-const hero = "/assets/hero-community.jpg";
-
-const stats = [
-  { label: "Lives Impacted", value: 500, suffix: "+" },
-  { label: "Communities Reached", value: 16 },
-  { label: "Youth Empowered", value: 100, suffix: "+" },
-  { label: "Projects Completed", value: 22 },
-];
+import { StatValue, useContent } from "./ContentProvider";
 
 export function Hero() {
+  const { t, img } = useContent();
+  const hero = img("home.hero.image");
+  const stats = ([1, 2, 3, 4] as const).map((n) => ({
+    value: t(`home.stats.${n}.value`),
+    label: t(`home.stats.${n}.label`),
+  }));
+
   return (
     <section className="relative min-h-[100svh] w-full overflow-hidden bg-primary">
       <motion.img
-        src={hero}
-        alt="Joyful children of a Nigerian community gathering at sunset, representing the people Sonru Isele Charity Foundation serves"
+        src={hero.src}
+        alt={hero.alt}
         width={1920}
         height={1280}
         fetchPriority="high"
@@ -43,9 +41,9 @@ export function Hero() {
           transition={{ duration: 0.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
           className="mt-6 max-w-4xl text-balance text-4xl font-semibold leading-[1.05] text-primary-foreground sm:text-5xl md:text-6xl lg:text-7xl"
         >
-          SONRU ISELE
+          {t("home.hero.title")}
           <br />
-          <span className="text-gradient-gold italic">CHARITY FOUNDATION</span>
+          <span className="text-gradient-gold italic">{t("home.hero.highlight")}</span>
         </motion.h1>
 
         <motion.p
@@ -54,7 +52,7 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 0.55 }}
           className="mt-5 text-2xl font-display italic text-gold sm:text-3xl"
         >
-          “Lend a Hand, Light a Life.”
+          {t("home.hero.tagline")}
         </motion.p>
 
         <motion.p
@@ -63,8 +61,7 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 0.7 }}
           className="mt-5 max-w-2xl text-base leading-relaxed text-primary-foreground/85 sm:text-lg"
         >
-          Advancing inclusive human development across Nigeria through healthcare, education,
-          enterprise support, infrastructure, accommodation, and youth empowerment.
+          {t("home.hero.description")}
         </motion.p>
 
         <motion.div
@@ -99,13 +96,13 @@ export function Hero() {
         >
           {stats.map((s, i) => (
             <motion.div
-              key={s.label}
+              key={i}
               animate={{ y: [0, -6, 0] }}
               transition={{ duration: 5 + i * 0.4, repeat: Infinity, ease: "easeInOut", delay: i * 0.3 }}
               className="rounded-2xl glass-dark border border-primary-foreground/10 p-4 sm:p-5"
             >
               <div className="font-display text-2xl font-semibold text-gold sm:text-3xl md:text-4xl">
-                <Counter value={s.value} suffix={s.suffix} />
+                <StatValue value={s.value} />
               </div>
               <div className="mt-1 text-[11px] uppercase tracking-[0.15em] text-primary-foreground/75 sm:text-xs">
                 {s.label}

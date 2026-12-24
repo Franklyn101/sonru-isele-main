@@ -49,8 +49,7 @@ const jsonLd = {
   address: { "@type": "PostalAddress", addressCountry: "NG", addressLocality: "Lagos" },
 };
 
-const gallery1 = "/assets/gallery-1.jpg";
-const gallery4 = "/assets/gallery-4.jpg";
+import { useContent } from "@/components/site/ContentProvider";
 
 const pillars = [
   { icon: Stethoscope, title: "Healthcare", body: "Free medical outreach, maternal care and emergency support.", to: "/impact" as const },
@@ -60,6 +59,8 @@ const pillars = [
 ];
 
 export default function MissionClient() {
+  const { img } = useContent();
+  const aboutImage = img("home.about.image");
   return (
     <>
       <Hero />
@@ -69,8 +70,8 @@ export default function MissionClient() {
         <div className="container-page grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
           <div className="relative">
             <motion.img
-              src={gallery1}
-              alt="Volunteers distributing food in a Nigerian village"
+              src={aboutImage.src}
+              alt={aboutImage.alt}
               loading="lazy"
               initial={{ opacity: 0, scale: 1.05 }}
               whileInView={{ opacity: 1, scale: 1 }}
@@ -188,7 +189,7 @@ export default function MissionClient() {
 
       {/* CTA */}
       <section className="relative overflow-hidden bg-primary py-24 md:py-32 text-primary-foreground">
-        <img src={gallery4} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover opacity-20" />
+        <img src={img("home.cta.image").src} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover opacity-20" />
         <div className="absolute inset-0 bg-[var(--gradient-hero)]" aria-hidden />
         <div className="container-page pb-20 relative text-center">
           <Sparkles className="mx-auto h-8 w-8 text-gold" />

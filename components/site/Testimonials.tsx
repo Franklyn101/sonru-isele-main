@@ -6,38 +6,19 @@ import { Quote } from "lucide-react";
 import { Reveal } from "./Reveal";
 import Image from "next/image";
 
-const a1 = "/assets/pastorgodgift.jpeg";
-const a2 = "/assets/msdeborah.jpeg";
-const a3 = "/assets/mr morfort.jpeg";
-
-const testimonials = [
-  {
-    quote:
-      "Their medical outreach reached our village when no one else would. My grandmother is alive today because of their care.",
-    name: "Pastor Godgift",
-    role: "Community member, Delta",
-    img: a1,
-  },
-  {
-    quote:
-      "The micro-grant gave my tailoring business a real start. Two years later I employ three other women from my street.",
-    name: "MS Deborah",
-    role: "Entrepreneur, Delta",
-    img: a2,
-  },
-  {
-    quote:
-      "Partnering with SONRU ISELE has been one of the most transparent and impact-focused experiences of my career.",
-    name: "Mr morfort",
-    role: "Partner, Delta",
-    img: a3,
-  },
-];
+import { useContent } from "./ContentProvider";
 
 export function Testimonials() {
+  const { t: text, img } = useContent();
+  const testimonials = ([1, 2, 3] as const).map((n) => ({
+    quote: text(`testimonials.${n}.quote`),
+    name: text(`testimonials.${n}.name`),
+    role: text(`testimonials.${n}.role`),
+    img: img(`testimonials.${n}.image`).src,
+  }));
   const [i, setI] = useState(0);
   useEffect(() => {
-    const t = setInterval(() => setI((v) => (v + 1) % testimonials.length), 6000);
+    const t = setInterval(() => setI((v) => (v + 1) % 3), 6000);
     return () => clearInterval(t);
   }, []);
   const t = testimonials[i];

@@ -1,5 +1,5 @@
 "use client"
-import type { Metadata } from "next";
+import { useContent, useHeader } from "@/components/site/ContentProvider";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, MapPin, Users, Calendar, Award } from "lucide-react";
@@ -52,40 +52,20 @@ const milestones = [
   },
 ];
 
-const facts = [
-  {
-    icon: MapPin,
-    label: "Based in",
-    value: "Ogulagha Delta State, Nigeria",
-  },
-  {
-    icon: Users,
-    label: "Team & volunteers",
-    value: "180+",
-  },
-  {
-    icon: Calendar,
-    label: "Founded",
-    value: "2025",
-  },
-  {
-    icon: Award,
-    label: "Active programs",
-    value: "12",
-  },
-];
-
 export default function AboutPage() {
+  const { t } = useContent();
+  const facts = [
+    { icon: MapPin, label: "Based in", value: t("about.facts.location") },
+    { icon: Users, label: "Team & volunteers", value: t("about.facts.team") },
+    { icon: Calendar, label: "Founded", value: t("about.facts.founded") },
+    { icon: Award, label: "Active programs", value: t("about.facts.programs") },
+  ];
+
   return (
     <>
       <PageHeader
         crumb="About"
-        eyebrow="Who We Are"
-        title="A movement of"
-        highlight="quiet, daily compassion."
-        description="Sonru Isele Charity Foundation began with a simple idea: that lifting one neighbor lifts a whole community. A decade later, that idea has become a Nigerian humanitarian movement."
-        image={"/assets/hero-community.jpg"}
-        imageAlt="SONRU ISELE volunteers gathered with community members in Nigeria"
+        {...useHeader("about")}
       />
 
       <About />
@@ -102,7 +82,7 @@ export default function AboutPage() {
 
           <Reveal delay={0.4}>
             <h2 className="mt-5 text-balance text-3xl font-semibold text-foreground sm:text-4xl md:text-5xl">
-              The foundation, in numbers.
+              {t("about.facts.title")}
             </h2>
           </Reveal>
 
@@ -200,7 +180,7 @@ export default function AboutPage() {
       <section className="bg-primary py-24 text-primary-foreground">
         <div className="container-page flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
           <h2 className="max-w-2xl text-3xl font-semibold sm:text-4xl">
-            Want to learn how we work, and where every gift goes?
+            {t("about.cta.title")}
           </h2>
 
           <Link

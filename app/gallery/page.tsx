@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+"use client";
+
 import Link from "next/link";
 import { Gallery } from "@/components/site/Gallery";
 import { PageHeader } from "../../components/site/pageHeader";
 import { ArrowRight, Heart } from "lucide-react";
 
-const headerImg = "/assets/gallery-3.jpg";
+import { useContent, useHeader } from "@/components/site/ContentProvider";
 
 // export const metadata: Metadata = {
 //   title: "Gallery — Sonru Isele Charity Foundation",
@@ -21,16 +22,13 @@ const headerImg = "/assets/gallery-3.jpg";
 // };
 
 export default function GalleryPage() {
+  const { t } = useContent();
+
   return (
     <>
       <PageHeader
         crumb="Gallery"
-        eyebrow="In Pictures"
-        title="Moments from"
-        highlight="the field."
-        description="A growing archive of the people, partners and places that make this work possible."
-        image={headerImg}
-        imageAlt="Children laughing during a SONRU ISELE outreach program"
+        {...useHeader("gallery")}
       />
 
       <Gallery />
@@ -38,7 +36,7 @@ export default function GalleryPage() {
       <section className="bg-primary py-20 text-primary-foreground">
         <div className="container-page flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
           <h2 className="max-w-2xl text-3xl sm:text-4xl font-semibold">
-            Help us capture the next chapter.
+            {t("gallery.cta.title")}
           </h2>
           <div className="flex flex-wrap gap-3">
             {/* <Link href="/donate" className="inline-flex items-center gap-2 rounded-full bg-[var(--gradient-gold)] px-6 py-3 text-sm font-semibold text-gold-foreground shadow-[var(--shadow-gold)] hover:scale-[1.03] transition">

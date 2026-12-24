@@ -1,7 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import { Mail, MapPin, Phone, Heart } from "lucide-react";
 
-const logo = "/assets/logo.png";
+import { useContent } from "./ContentProvider";
 
 // lucide-react 1.0 removed trademarked brand/logo icons, so these are
 // small inline replacements sized to match the rest of the icon set.
@@ -37,6 +39,15 @@ function LinkedinIcon(props: React.SVGProps<SVGSVGElement>) {
 }
 
 export function Footer() {
+  const { t, img } = useContent();
+  const logo = img("site.logo").src;
+  const contacts = [
+    { icon: MapPin, value: t("site.address") },
+    { icon: Mail, value: t("site.email") },
+    { icon: Phone, value: t("site.phone1") },
+    { icon: Phone, value: t("site.phone2") },
+  ].filter((c) => c.value.trim());
+
   return (
     <footer className="bg-primary text-primary-foreground">
       <div className="container-page py-16 md:py-20">
@@ -48,8 +59,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-primary-foreground/75">
-              A Nigerian humanitarian foundation lending a hand and lighting lives through
-              healthcare, education, enterprise and dignified accommodation.
+              {t("site.footer.about")}
             </p>
             {/* <div className="mt-6 flex gap-2">
               {[FacebookIcon, InstagramIcon, TwitterIcon, LinkedinIcon].map((Icon, i) => (
@@ -90,10 +100,12 @@ export function Footer() {
           <div>
             <h3 className="font-display text-sm uppercase tracking-[0.22em] text-gold">Contact</h3>
             <ul className="mt-5 space-y-3 text-sm text-primary-foreground/80">
-              <li className="flex items-start gap-3"><MapPin className="h-10 w-10 mt-0.5 text-gold" /><span>1,Letthemsay Country Home Kala Ogulagha Quarters, Delta State</span></li>
-              <li className="flex items-start gap-3"><Mail className="h-4 w-4 mt-0.5 text-gold" /><span>sonruiselecharityfoundation@gmail.com</span></li>
-              <li className="flex items-start gap-3"><Phone className="h-4 w-4 mt-0.5 text-gold" /><span>+234 8181022649</span></li>
-              <li className="flex items-start gap-3"><Phone className="h-4 w-4 mt-0.5 text-gold" /><span>+234 8156710856</span></li>
+              {contacts.map((c, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <c.icon className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                  <span className="min-w-0 break-words">{c.value}</span>
+                </li>
+              ))}
             </ul>
             {/* <Link
               href="/donate"
@@ -106,7 +118,7 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col gap-3 border-t border-primary-foreground/15 pt-6 text-xs text-primary-foreground/60 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Sonru Isele Charity Foundation. All rights reserved.</p>
-          <p className="font-display italic text-gold/90">“Lend a Hand, Light a Life.”</p>
+          <p className="font-display italic text-gold/90">{t("site.footer.tagline")}</p>
         </div>
       </div>
     </footer>

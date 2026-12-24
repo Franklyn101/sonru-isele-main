@@ -7,7 +7,7 @@ import { motion } from "framer-motion";
 import { HandHeart, Handshake, Building2, Megaphone } from "lucide-react";
 import { Metadata } from "next";
 
-const headerImg = "/assets/impact-enterprise.jpg";
+import { useContent, useHeader } from "@/components/site/ContentProvider";
 export const metadata: Metadata = {
   title: "Get Involved — Sonru Isele Charity Foundation",
   description:
@@ -22,24 +22,21 @@ export const metadata: Metadata = {
   },
 };
 
-const ways = [
-  { icon: HandHeart, title: "Volunteer", body: "Individuals can volunteer their time, skills, expertise, and passion to support our programmes, serve communities, and contribute meaningfully to creating lasting change." },
-  { icon: Handshake, title: "Partner", body: "Companies, NGOs, and faith-based organisations can collaborate with us to co-design impactful programmes, extend our reach, and create lasting change." },
-  { icon: Building2, title: "Corporate giving", body: "Corporate Giving Support meaningful impact through matched gifts, payroll giving, and CSR sponsorship of dedicate programmes." },
-  { icon: Megaphone, title: "Advocate", body: "Share our stories, champion our causes, host a fundraiser, and help amplify the voices of the communities we serve." },
-];
+const wayIcons = [HandHeart, Handshake, Building2, Megaphone];
 
 export default function GetInvolvedPageClient() {
+  const { t } = useContent();
+  const ways = ([1, 2, 3, 4] as const).map((n) => ({
+    icon: wayIcons[n - 1],
+    title: t(`involved.ways.${n}.title`),
+    body: t(`involved.ways.${n}.body`),
+  }));
+
   return (
     <>
       <PageHeader
         crumb="Get Involved"
-        eyebrow="Join the Mission"
-        title="There's a place"
-        highlight="for every kind of helper."
-        description="Whether you have an hour, a skill, or a business there's a meaningful way to lend a hand."
-        image={headerImg}
-        imageAlt="A SONRU ISELE volunteer mentoring a young entrepreneur"
+        {...useHeader("involved")}
       />
 
       <section className="bg-background py-20">
@@ -50,8 +47,8 @@ export default function GetInvolvedPageClient() {
             </span>
           </Reveal>
           <Stagger className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {ways.map((w) => (
-              <motion.article key={w.title} variants={itemVariants} className="group rounded-3xl border border-border bg-card p-6 hover-lift">
+            {ways.map((w, i) => (
+              <motion.article key={i} variants={itemVariants} className="group rounded-3xl border border-border bg-card p-6 hover-lift">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-primary-foreground">
                   <w.icon className="h-6 w-6" />
                 </div>
